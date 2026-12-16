@@ -1,0 +1,474 @@
+<!doctype html>
+<!--
+  Dil Ke Games — free, open-source games for couples (Hinglish). MIT License.
+  One file, no build step, no tracking. Fork it, translate it, add your own cards.
+  To add built-in cards, edit the D object (truth/dare/never/secret) or QUIZ below.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dil Ke Games · Couples ke liye free games</title>
+<meta name="description" content="Couples ke liye 8 free games: Truth or Dare, Couple Moments, Kabhi Nahi, Spicy Roulette, Quiz, Naughty Dice aur Secret Cards. Na sign-up, na ads, open source.">
+<meta name="theme-color" content="#1e0e16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#100b19;--panel:#21152e;--line:#493052;--ink:#fff0f4;--mute:#c8b5ce;--ember:#e84d83;--gold:#f5c477;--rose:#ff8fbd;--paper:#fff0f4;--paperink:#28152a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(900px 560px at 8% -8%,#67244f 0,transparent 58%),radial-gradient(800px 520px at 100% 12%,#29285c 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif}
+.wrap{max-width:960px;margin:0 auto;padding:18px 18px 56px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px}
+.brand{font:700 1.4rem Fraunces,Georgia,serif;color:var(--rose);text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{min-height:48px;padding:12px 24px;border:2px solid var(--ember);background:var(--ember);color:#fff;border-radius:999px;font-weight:700;cursor:pointer}
+.btn.alt{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn:active{transform:scale(.97)}
+h1{font-size:clamp(2.5rem,9vw,4.6rem);line-height:1;margin:0 0 14px;letter-spacing:-.02em}
+.lead{max-width:34rem;color:var(--mute);font-size:1.1rem;margin:0 0 28px}
+.setup{display:grid;gap:14px;grid-template-columns:1fr 1fr;max-width:620px;margin-bottom:34px}
+.setup label{display:grid;gap:6px;font-size:.9rem;color:var(--mute)}
+.setup input[type=text],.add input,.add select{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--panel)}
+.levels{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.levels label{flex:1 1 90px;position:relative;color:var(--ink)}
+.levels input{position:absolute;opacity:0}
+.levels span{display:block;text-align:center;padding:12px 8px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--panel)}
+.levels input:checked+span{background:var(--gold);color:var(--paperink);border-color:var(--gold);font-weight:700}
+.levels input:focus-visible+span{outline:3px solid var(--gold);outline-offset:3px}
+.modes{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.mode{display:block;text-align:left;text-decoration:none;color:inherit;padding:20px 20px 20px 22px;background:var(--panel);border-radius:6px 18px 18px 6px;border-left:5px solid var(--c)}
+.mode:hover{background:#34192a}
+.mode b{display:block;font:700 1.25rem Fraunces,Georgia,serif;margin-bottom:4px}
+.mode span{color:var(--mute);font-size:.95rem}
+.note{color:var(--mute);font-size:.9rem;max-width:40rem;margin-top:34px}
+details{margin-top:30px;max-width:620px;border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700}
+.add{display:grid;gap:10px;margin-top:14px}
+.add .row{display:flex;gap:10px;flex-wrap:wrap}
+.add .row>*{flex:1 1 140px}
+.turn{text-align:center;color:var(--gold);font-weight:700;min-height:1.6em;margin:0 0 12px}
+.card{background:var(--paper);color:var(--paperink);border-radius:22px;padding:34px 24px;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.card .p{margin:0;font-weight:500;font-size:clamp(1.4rem,5vw,2.2rem);line-height:1.25;max-width:30rem}\n.photo-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:18px 0}\n.photo-tile{position:relative;min-height:150px;border-radius:16px;overflow:hidden;background:#35223f;border:1px solid var(--line)}\n.photo-tile img,.moment-photo{width:100%;height:100%;object-fit:cover;display:block}\n.photo-tile img{position:absolute;inset:0;opacity:.88}\n.photo-tile span{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 10px;border-radius:10px;background:#160d20cc;color:#fff;font-weight:700;font-size:.9rem}\n.moment-photo{max-height:220px;border-radius:16px;margin:0 auto 12px;box-shadow:0 12px 28px #0005}\n.hero-photo{width:100%;max-height:280px;object-fit:cover;border-radius:22px;margin:4px 0 22px;box-shadow:0 18px 38px #0006}\n@media(max-width:520px){.photo-tile{min-height:120px}}
+.tag{font-size:.85rem;font-weight:700;color:#8a3244;background:#ecc9c0;border-radius:999px;padding:4px 14px}
+.reveal{animation:flip .45s ease-out}
+@keyframes flip{from{transform:rotateX(80deg);opacity:0}to{transform:none;opacity:1}}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.dice{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.die{flex:1 1 100px;max-width:170px;min-height:84px;display:grid;place-items:center;background:#fff;border:2px solid #d8a9a0;border-radius:16px;padding:8px;font:700 1.1rem Fraunces,Georgia,serif}
+.wheel{position:relative;width:min(80vw,320px);margin:0 auto 6px}
+.wheel svg{width:100%;display:block;transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+.wheel:before{content:"";position:absolute;left:50%;top:-8px;margin-left:-12px;border:12px solid transparent;border-top:22px solid var(--gold);border-bottom:0;z-index:2}
+.wheel text{font:700 13px Figtree,sans-serif;fill:#fff}
+.art svg{width:min(100%,260px);height:auto;display:block;margin:0 auto}
+.art g{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.art .a{stroke:#d94a58}.art .b{stroke:#5b2a45}
+.art .x{fill:none;stroke:#e8844a;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.art .q{font:700 28px Fraunces,Georgia,serif;fill:#e8844a}
+.steps{text-align:left;margin:0;padding-left:1.2em;max-width:26rem;font-size:1.05rem}
+.steps li{margin:4px 0}
+.wrap{position:relative;z-index:1}
+.hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hearts span{position:absolute;bottom:-40px;color:var(--ember);opacity:.15;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) rotate(20deg)}}
+footer{margin-top:50px;color:var(--mute);font-size:.85rem}
+footer a{color:var(--gold)}
+@media(max-width:520px){.setup{grid-template-columns:1fr}.card{padding:28px 18px;min-height:230px}}
+@media(prefers-reduced-motion:reduce){.hearts{display:none}.reveal{animation:none}.wheel svg{transition-duration:.5s}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="bar"><a class="brand" href="#" data-nav="">♥ Dil Ke Games</a><a class="btn alt" id="back" href="#" data-nav="" hidden>Saare games</a></div>
+  <main id="app"></main>
+  <footer>Free aur open source (MIT). Sirf 18+ ke liye. Koi bhi card kabhi bhi skip kar sakte ho — pehle consent, hamesha. ♥</footer>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rnd=a=>a[Math.random()*a.length|0];
+
+/* ---------- Content: [sweet, flirty, spicy] ---------- */
+const D={
+truth:[
+ ["Pehli baar mujhe dekha to kya laga?","Mere kaunse chhote kaam se tumhara din ban jata hai?","Kaunsa gaana humein yaad dilata hai?","Kab laga ki tumhe mujhse pyaar ho gaya?","Humari sabse pyaari yaad kaunsi hai?","Humari dream trip kahan ki hogi?"],
+ ["Mere kaunse kaam tumhe bina bataye attractive lagte hain?","Meri kaunsi dress tumhari favorite hai?","Humari sabse achhi kiss kaunsi thi?","Mere aate hi tum sabse pehle kya notice karte ho?","Kya kabhi humare baare mein sapna dekha hai? Sunao.","Humari dates ko aur kaise behtar bana sakte hain?"],
+ ["Aisi kaunsi fantasy date hai jo tumne mujhe nahi batayi?","Kahan chori se kiss karna sabse zyada pasand karoge?","Mere touch ki kaunsi baat tumhe sabse zyada pasand hai?","Ek nayi cheez batao jo hum saath try karna chahein.","Kab tumhe sabse zyada chaha hua mehsoos hota hai?","Aisi kaunsi baat pasand hai jo batane mein sharm aati hai?"]],
+dare:[
+ ["30 second ke liye kandhon ki massage karo.","Aankhon mein dekh kar partner ki 3 pyaari baatein bolo.","Bina music ke 1 minute slow dance karo.","60 second mein partner ka sketch banao.","Partner ki mimicry karo.","Partner ko apne haath se kuch khilao."],
+ ["Partner ko hont ke alawa kahin aur kiss karo.","Kaan mein kuch pyaara phusphusao.","Filmi hero ki tarah dramatic tareef karo.","2 minute ke liye unki god mein baitho.","Unki peeth par ek shabd likho, woh guess karenge.","Partner par ek chhota love-song chorus khud banao."],
+ ["20 second tak unki gardan par kiss karo.","Dheemi si kiss karo, jaise pehli baar ho.","Aankhein band karo aur guess karo woh kahan chhoo rahe hain.","Partner jahan kahe wahan 1 minute massage do.","Saath bitaya sabse pyaara pal kaan mein batao.","1 minute aankhon mein dekhte raho, phir kiss karo."]],
+never:[
+ ["love letter likha.","humne saath dekhi movie par roya.","bas ye dekhne ke liye phone dekha ki tumhara message aaya ya nahi.","tumse kya kehna hai, uski practice ki.","humari date ka ticket sambhal kar rakha.","tumhe impress karne ke liye kisi cheez ko pasand karne ka natak kiya."],
+ ["galti se kisi aur ko flirty text bhej diya.","humari shaadi ki kalpana ki.","jealous hone par bhi kuch nahi kaha.","discount ke liye flirt kiya.","tumhare saath rehne ke liye apne plans cancel kiye.","sabke saamne chori se kiss kiya."],
+ ["kaam ke dauran tumhare baare mein daydream kiya.","aisi jagah kiss kiya jahan nahi karna chahiye tha.","humari pichhli raat sochte hue neend udd gayi.","love bite diya.","tumhe surprise dene ka plan banaya jisse mausam garam ho jaye.","party se jaldi nikalna chaha taaki sirf tumhare saath rahun."]],
+secret:[
+ ["Aisa kaunsa darr hai jo tumne mujhse poori tarah share nahi kiya?","Kis pal tumne mere sabse kareeb mehsoos kiya?","Humare rishte mein tumhe aur kis cheez ki zaroorat hai?","Maine tumhe kaise behtar banaya hai?","Ab tumhare liye ghar ka matlab kya hai?","Kaunsa sapna hum dobara jee sakte hain?"],
+ ["Meri kaunsi baat se tumhe chaha jaane ka ehsaas hota hai?","Humari kaunsi aadat tum hamesha ke liye rakhna chahte ho?","Tum chahte ho main tumse kya zyada poochun?","Kis baat se tum mere saath safe mehsoos karte ho?","10 saal baad hum kahan honge?","Jhagde ke baad manane mein tumhe sabse achha kya lagta hai?"],
+ ["Tumhe pyaar jatana kaise pasand hai?","Kis cheez se tum mere saath relax aur kareeb mehsoos karte ho?","Kaunsa naya experience hum safe feel karte hue saath try kar sakte hain?","Hum tumhe aur special mehsoos karane ke liye kya kar sakte hain?","Lambe hafte ke baad akele mile to sabse pehle kya karna chahoge?","Aisi kaunsi comfort ya boundary hai jo mujhe hamesha yaad rakhni chahiye?"]]};
+D.truth[0].push("Mujhe kis baat ke liye sabse zyada appreciate karte ho?");
+D.truth[1].push("Akele mein kaunsi baatein tumhe sabse romantic lagti hain?","Tumhe kis tarah ki kiss sabse pasand hai?");
+D.truth[2].push("Tumhare turn-ons kya hain?","Tumhare turn-offs kya hain?","Kaunsi fantasy tum bina judgment ke batana chahoge?","Humari sabse yaadgaar intimate yaad kaunsi hai?","Kissing ke kaunse alag styles tum try karna chahoge?");
+D.dare[0].push("30 second romantic eye contact do, bina hasse.","20 second ka lamba, close hug lo.","Maathe par kiss karo.","Gaal par kiss karo.","Partner ke baalon se pyaar se khelo.","Kaan mein 3 romantic baatein phusphusao.","Ek lamba full-body hug do.","Partner ke romantic outfit ki tareef karo.");
+D.dare[1].push("Partner ka chehra dono haathon mein lo aur kiss karo.","Kamar thaam kar ek pyaari kiss do.","Kaan aur jawline par halke kisses do.","Kandhe par pyaar se kiss karo.","Peeche se hug karke gardan ke paas phusphusao.","Partner ki peeth par 2 minute halki massage do.","Dheere-dheere ek lamba kiss do.","Pehli kiss dobara recreate karo.");
+D.dare[2].push("Deep French kiss karo — dono ki marzi se, dheere.","5 minute slow kissing karo, beech mein muskurao.","Halka lip biting karo — sirf agar partner ko pasand ho.","Gardan par pyaar se kisses do, jab tak woh comfortable ho.","Collarbone par kisses do (kapdon ke upar).","Peeth par kisses do (kapdon ke upar).","Lamba passionate kiss karo.","Aankhon par patti bandh karke surprise kiss do.","Poochho: 'Kaisi kiss tumhe aur pasand hai?' aur wahi try karo.","Halka pyaar se kaatna — sirf permission se, nishaan nahi chhodna.");
+D.secret[0].push("Humare private bucket list mein sabse upar kya hoga?","Humari agli romantic date kaisi honi chahiye?","Aaj raat lambi pillow talk mein kis baare mein baat karein?");
+D.secret[1].push("Kaunsi chhoti baat tumhe mere paas sabse comfortable banati hai?","Tumhe kaisa compliment sabse achha lagta hai?");
+D.secret[2].push("Contraception ke baare mein hum dono ki kya soch hai?","STI testing ke baare mein hum kab aur kaise baat karein?","Closeness ke dauran tumhe kab break chahiye hota hai?","Aise kaunse naye boundaries hain jo hum dono ko maanne chahiye?","Agar tum 'nahi' kaho to main kaise respond karun?","Pichhli baar humari closeness mein tumhe sabse comfortable kya laga?","Aaj tumhe mujh par kis baat ka garv hai?");
+;
+
+/* ---------- 118 extra Hinglish couple cards ---------- */
+/* 30 Truth + 40 Dare + 20 Never Have I Ever + 28 Secret = 118 cards.
+   All intimate prompts are optional and require clear, ongoing consent. */
+const EXTRA={
+ truth:[
+  "Tumhe meri kaunsi kiss sabse zyada pasand hai?",
+  "Tumhe slow kiss pasand hai ya passionate kiss?",
+  "Meri body language ki kaunsi baat tumhe attractive lagti hai?",
+  "Kya tumne kabhi mere saath strip-tease style romantic game try karne ka socha hai?",
+  "Tumhare liye perfect romantic bedroom setup kaisa hoga?",
+  "Tumhe neck kiss pasand hai ya forehead kiss?",
+  "Kya tumhe partner ke saath shower share karna romantic lagta hai?",
+  "Tumhe massage mein shoulders, back ya feet mein se kya pasand hai?",
+  "Tumhare liye foreplay ka sabse important part kya hai?",
+  "Kya tum oral intimacy ke baare mein openly baat karne mein comfortable ho?",
+  "Blowjob ya oral sex ke baare mein tumhari comfort boundaries kya hain?",
+  "Vulva kissing/oral intimacy ke baare mein tumhari comfort boundaries kya hain?",
+  "Kya tum ek doosre ki fantasies bina judgment ke sunna chahoge?",
+  "Tumhe intimacy mein lights dim pasand hain ya bright?",
+  "Tumhe morning romance pasand hai ya night romance?",
+  "Tumhe partner ka kaunsa outfit sabse attractive lagta hai?",
+  "Kya tum clothes-removal challenge ko sirf mutual consent ke saath try karna chahoge?",
+  "Tumhe cuddling ke baad sona pasand hai ya pillow talk?",
+  "Tumhare liye ek perfect kiss kitni der ki hoti hai?",
+  "Kya tum blindfold game try karne mein comfortable ho?",
+  "Tumhare liye intimacy mein sabse important cheez trust, romance ya excitement hai?",
+  "Koi aisi romantic activity jo tum try karna chahte ho par abhi tak batayi nahi?",
+  "Kya tumhe partner se direct batana pasand hai ki kya achha lag raha hai?",
+  "Kya tum kisi activity ke dauran kabhi bhi pause ya stop kehne mein comfortable ho?",
+  "Tumhe aftercare mein hug, water, shower ya pillow talk kya pasand hai?",
+  "Kya tumhe playful teasing pasand hai ya direct affection?",
+  "Tumhe kis tarah ka compliment sabse zyada confident feel karata hai?",
+  "Ek aisi boundary batao jise main hamesha respect karun.",
+  "Kya tum intimacy se pehle protection aur sexual health par baat karna zaroori samajhte ho?",
+  "Aaj ke game mein tum kis type ka card try karna chahoge: cute, romantic ya bold?"
+ ],
+ dare:[
+  "Partner ko 30 second ka close hug do.",
+  "Partner ke forehead par ek slow kiss do.",
+  "Partner ko 1 minute tak romantic eye contact do.",
+  "Partner ke liye ek flirty compliment bolo.",
+  "Partner ke kaan mein ek romantic secret whisper karo.",
+  "Partner ke shoulders ki 2 minute massage karo.",
+  "Partner ke haath par 5 soft kisses do.",
+  "Partner ke saath 1 minute slow dance karo.",
+  "Partner ke liye ek romantic song ka chorus gao.",
+  "Partner ke face ko gently hold karke kiss karo, agar dono chahein.",
+  "Partner ko neck kiss do, sirf agar woh comfortable ho.",
+  "Partner ke back par gentle massage do.",
+  "Partner ko apni favourite kissing style dikhao, mutual consent ke saath.",
+  "Ek romantic scene act karo jaise pehli date ho.",
+  "Partner ko 2 minute cuddle karo bina phone dekhe.",
+  "Partner ki aankhon par soft blindfold lagane se pehle permission lo; phir ek gentle hand kiss do.",
+  "Partner ko massage oil se shoulder massage offer karo.",
+  "Partner ko apni dream date ka 30-second description do.",
+  "Ek doosre ko pasand ho to shirt ke buttons dheere-dheere open karne ka playful strip-tease round karo.",
+  "Partner ki permission lekar apni outer shirt ya jacket remove karo.",
+  "Partner ki permission lekar unki outer shirt ya jacket remove karne mein help offer karo.",
+  "Agla clothing-removal step sirf tab karo jab dono clearly haan kahein; warna skip.",
+  "T-shirt remove karne ke liye partner se pehle permission lo; no pressure.",
+  "Jeans ya trousers remove karne ka playful round sirf mutual agreement se karo.",
+  "Socks ya accessories ko ek-ek karke remove karne ka fun challenge karo.",
+  "Agar dono comfortable hon, bra remove karne ke baare mein pehle poochho; no ko accept karo.",
+  "Agar dono comfortable hon, underwear remove karne se pehle clear permission lo; skip is always okay.",
+  "Partner ko ek full-body relaxing massage offer karo; sensitive areas avoid karo jab tak explicitly agreed na ho.",
+  "Partner se poochho ki unhe breast touching ya breast massage pasand hai ya nahi; sirf yes par proceed.",
+  "Partner se poochho ki oral intimacy unke liye comfortable hai ya nahi; answer ko respect karo.",
+  "Blowjob/oral sex ke baare mein ek honest, non-judgmental conversation start karo.",
+  "Vulva kissing/oral intimacy ke baare mein ek honest, non-judgmental conversation start karo.",
+  "Partner ko apni ek fantasy batao aur unki fantasy bina interrupt kiye suno.",
+  "Ek safe word ya simple 'pause' signal decide karo.",
+  "Ek doosre se poochho: 'Is activity mein tum kitne comfortable ho?'",
+  "Partner ko 1 minute tak cuddle karo aur unse poochho ki woh continue karna chahte hain ya stop.",
+  "Ek romantic aftercare plan banao: water, hug, freshen up ya pillow talk.",
+  "Partner ko ek long kiss do, sirf agar dono ka mood ho.",
+  "Aaj ki ek boundary aur ek wish share karo.",
+  "Game ke end mein ek long hug aur appreciation do."
+ ],
+ never:[
+  "Maine kabhi partner ko surprise kiss dene ka plan nahi banaya.",
+  "Maine kabhi partner ki photo dekhkar smile nahi ki.",
+  "Maine kabhi partner ke saath romantic shower ka idea nahi socha.",
+  "Maine kabhi slow dance ke dauran nervous feel nahi kiya.",
+  "Maine kabhi partner ke liye secret romantic message nahi likha.",
+  "Maine kabhi partner ki favourite dress notice nahi ki.",
+  "Maine kabhi kiss ke baad dobara kiss karne ka mann nahi kiya.",
+  "Maine kabhi partner ke saath massage night plan nahi ki.",
+  "Maine kabhi blindfold game ke baare mein curiosity feel nahi ki.",
+  "Maine kabhi intimate boundaries discuss karne mein hesitation feel nahi ki.",
+  "Maine kabhi partner ke saath pillow talk mein time ka pata nahi khoya.",
+  "Maine kabhi partner ke liye romantic playlist nahi banayi.",
+  "Maine kabhi strip-tease inspired game ke baare mein nahi socha.",
+  "Maine kabhi clothes-removal challenge ke liye apni comfort boundaries nahi batayi.",
+  "Maine kabhi oral intimacy ke baare mein partner se openly baat nahi ki.",
+  "Maine kabhi blowjob ke baare mein apni preference ya boundary share nahi ki.",
+  "Maine kabhi vulva kissing/oral intimacy ke baare mein apni preference ya boundary share nahi ki.",
+  "Maine kabhi intimacy ke baad cuddle ya aftercare ko important nahi samjha.",
+  "Maine kabhi partner se activity ke beech pause ya stop karne ke baare mein baat nahi ki.",
+  "Maine kabhi partner ke saath safer sex aur STI testing par discussion nahi ki."
+ ],
+ secret:[
+  "Tumhare liye strip-tease game ka comfortable version kaisa hoga?",
+  "Clothes remove karne ke game mein tum kaunse steps ko okay samajhte ho aur kaunse nahi?",
+  "Kya tum chahoge ki clothing-removal game sirf outerwear tak rahe?",
+  "Kya tum bra ya underwear removal ko game ka part banana chahoge, ya nahi?",
+  "Tumhe kis tarah ka romantic touch sabse comfortable lagta hai?",
+  "Tumhe kiss ke dauran kya pasand hai aur kya nahi?",
+  "Kya tum oral intimacy try karna chahoge, ya ye tumhari boundary hai?",
+  "Blowjob ke liye tumhari clear yes/no/maybe boundary kya hai?",
+  "Vulva kissing/oral intimacy ke liye tumhari clear yes/no/maybe boundary kya hai?",
+  "Kya tum mutual oral intimacy ke baare mein baat karna chahoge?",
+  "Tumhe foreplay mein sabse zyada kya pasand hai?",
+  "Tumhe breast touching ya massage ke baare mein kya comfortable lagta hai?",
+  "Tumhe blindfold ya roleplay mein interest hai?",
+  "Kya tum intimacy ke dauran verbal check-ins pasand karte ho?",
+  "Kis point par tum chahoge ki partner pause karke poochhe?",
+  "Tumhara safe word ya stop signal kya hona chahiye?",
+  "Kya tum protection use karne aur STI testing par openly baat karne mein comfortable ho?",
+  "Intimacy ke baad tumhe kis type ka aftercare chahiye?",
+  "Kya tum chahoge ki dono apni fantasy ek-ek karke share karein?",
+  "Ek aisi activity batao jo tum try karna chahte ho, lekin sirf right mood mein.",
+  "Ek aisi activity batao jo tum kabhi try nahi karna chahoge.",
+  "Tumhare liye privacy aur discretion ka kya matlab hai?",
+  "Kya tum game mein 'skip without explanation' rule rakhna chahoge?",
+  "Kya tum chahoge ki har bold card se pehle dono yes/no confirm karein?",
+  "Tumhe romantic night ke end mein cuddle, shower ya quiet time kya pasand hai?",
+  "Aaj ke game ke liye tumhari ek wish aur ek boundary kya hai?",
+  "Partner ki kaunsi baat tumhe sabse safe aur loved feel karati hai?",
+  "Aaj ek doosre se kaunsa honest question poochhna chahoge?"
+ ]
+};
+for(const k of Object.keys(EXTRA)) D[k][2].push(...EXTRA[k]);
+
+const QUIZ=["{b} ka favorite khana kya hai?","{b} ki dream vacation kahan ki hai?","{b} ko sabse zyada kis cheez par gussa aata hai?","{b} ka aajkal sabse zyada suna hua gaana kaunsa hai?","Bura din ho to {b} ka comfort food kya hai?","Lottery jeetne par {b} ki pehli kharidari kya hogi?","{b} ka spirit animal kaunsa hai?","{b} ka perfect Sunday kaisa hota hai?","{b} ki woh movie kaunsi hai jo baar-baar dekhi ja sake?","{b} ki love language kya hai?"];
+
+/* Extra cards also appear in Quiz and Dice modes. */
+QUIZ.push(
+ "Partner ko kis tarah ka affection sabse zyada pasand hai?",
+ "Partner ki ek personal boundary kya hai jise hamesha respect karna chahiye?",
+ "Partner ko aftercare mein kya pasand hai?",
+ "Partner romantic night ko kaise plan karna chahega?",
+ "Partner oral intimacy ke baare mein kis tarah ki conversation mein comfortable hai?",
+ "Partner ke liye ideal foreplay ka matlab kya hai?",
+ "Partner ko kaunsi activity bilkul skip karni ho sakti hai?"
+);
+const VERBS=[["Massage","ko massage karo"],["Tareef","ki tareef karo"],["Pakdo","ko pyaar se pakdo"],["Niharo","ko pyaar se niharo"],["Kiss","par kiss karo"],["Sehlao","ko sehlao"],["Likho","par ungli se kuch likho"],["Chhedo","ko halka sa chhedo"]],VCUT=[4,6,8];
+const PARTS=[["Haath","ke haathon"],["Kandhe","ke kandhon"],["Gaal","ke gaalon"],["Maatha","ke maathe"],["Kaan","ke kaan"],["Gardan","ki gardan"],["Ungliyan","ki ungliyon"],["Hont","ke honthon"],["Peeth","ki peeth"],["Baal","ke baalon"]],PCUT=[4,7,10];
+const TIMES=["10 second tak","30 second tak","1 minute tak"];
+const sv=(t,a,b,x="")=>`<svg viewBox="0 0 200 160" role="img" aria-label="${t}"><g class="a">${a}</g><g class="b">${b}</g>${x}</svg>`;
+const HEART=(x,y)=>`<path class="x" d="M${x} ${y}c-6-8-15 0-6 7l6 6 6-6c9-7 0-15-6-7z"/>`;
+const MOMENTS=[
+{l:0,t:"Slow dance",p:["Ek aisa gaana lagao jo dono ko pasand ho.","Ek haath kamar par, ek haath mein unka haath.","Poore gaane tak jhoomo. Na phone, na baatein."],
+ s:sv("Two people slow dancing",'<circle cx="82" cy="38" r="11"/><path d="M82 50L84 100M84 100L72 142M84 100L96 142M83 64L100 48M83 66L104 88"/>','<circle cx="118" cy="38" r="11"/><path d="M118 50L116 100M116 100L106 142M116 100L128 142M117 64L100 48M117 66L96 88"/>',HEART(100,14))},
+{l:0,t:"Blanket movie night",p:["Ek blanket aur ek movie saath mein chuno.","Paas baitho, phone door rakho.","Jise pehle neend aaye, woh agli movie chunega."],
+ s:sv("Two people under a blanket watching a screen",'<circle cx="88" cy="76" r="11"/>','<circle cx="112" cy="78" r="11"/>','<path class="x" d="M50 148H150M52 148V118Q52 108 62 108H138Q148 108 148 118V148"/><path class="x" d="M62 148Q62 98 100 98Q138 98 138 148Z"/><rect class="x" x="70" y="10" width="60" height="34" rx="4"/>'+HEART(100,20))},
+{l:0,t:"Haath thaam kar walk",p:["10 minute haath pakad kar ghoomo.","Dono batao aaj kis baat ke liye shukrguzaar ho."],
+ s:sv("Two people walking hand in hand",'<circle cx="76" cy="36" r="11"/><path d="M76 48L76 98M76 98L64 142M76 98L90 140M76 62L100 84M76 64L66 88"/>','<circle cx="124" cy="36" r="11"/><path d="M124 48L124 98M124 98L112 140M124 98L138 142M124 62L100 84M124 64L134 88"/>','<path class="x" d="M30 150H170"/>')},
+{l:0,t:"Ek dessert, do chammach",p:["Ek plate, do chammach.","Pehla bite ek-doosre ko khilao.","10 mein se rating do aur us par behes karo."],
+ s:sv("Two people sharing a dessert at a table",'<circle cx="62" cy="56" r="12"/><path d="M62 68L62 112M62 80L94 98"/>','<circle cx="138" cy="56" r="12"/><path d="M138 68L138 112M138 80L106 98"/>','<path class="x" d="M40 112H160M100 112V148"/><ellipse class="x" cx="100" cy="106" rx="16" ry="5"/>'+HEART(100,50))},
+{l:0,t:"Maathe par kiss",p:["Paas khade ho kar ek-doosre ko dekho.","Dheere se maathe par kiss karo.","Unki ek khoobi bolo jo tumhe pasand hai."],
+ s:sv("One person kissing the other's forehead",'<circle cx="86" cy="36" r="11"/><path d="M86 48L86 100M86 100L76 142M86 100L96 142M86 62L102 84M86 64L98 90"/>','<circle cx="104" cy="58" r="10"/><path d="M104 68L104 108M104 108L96 144M104 108L114 144M104 78L90 92"/>',HEART(130,36))},
+{l:1,t:"Peeche se hug",p:["Ek partner doosre ki taraf peeth karke khada ho.","Peeche se baahon mein le lo.","10 dheemi saansein tak aise hi raho."],
+ s:sv("One person hugging the other from behind",'<circle cx="88" cy="38" r="11"/><path d="M88 50L88 102M88 102L78 146M88 102L98 146M88 64L110 88M88 66L100 94"/>','<circle cx="112" cy="50" r="10"/><path d="M112 61L112 108M112 108L104 146M112 108L122 146"/>',HEART(140,40))},
+{l:1,t:"Kandhon ki massage",p:["Aaram se baith jao.","2 minute dheere-dheere gol ghumate hue massage do.","Poochho: halka ya thoda tez?"],
+ s:sv("One person massaging the other's shoulders",'<circle cx="80" cy="36" r="11"/><path d="M80 48L80 104M80 104L70 146M80 104L92 146M80 62L106 80M80 64L116 80"/>','<circle cx="112" cy="62" r="10"/><path d="M112 73L112 108M112 108L136 108L136 144"/>','<path class="x" d="M98 112H146M98 112V146"/>')},
+{l:1,t:"Aankhon par patti, guess karo",p:["Dupatta ya scarf aankhon par bandh do.","Haath, gaal ya kandhe ko halke se chhuo.","Guess karo kahan, phir role badlo."],
+ s:sv("One person blindfolded while the other points",'<circle cx="72" cy="48" r="11"/><path d="M72 60L72 108M72 108L62 146M72 108L84 146M72 74L98 96"/>','<circle cx="124" cy="60" r="11"/><path d="M113 58H135" stroke-width="8"/><path d="M124 71L124 112M124 112L114 146M124 112L134 146M124 84L108 96"/>','<text x="90" y="48" class="q">?</text>')}
+];
+const GEN=sv("Do log paas-paas baithe hain",'<circle cx="88" cy="70" r="11"/><path d="M88 82L84 130"/>','<circle cx="112" cy="72" r="11"/><path d="M112 84L116 130"/>',HEART(100,30)+'<path class="x" d="M60 142Q100 120 140 142"/>');
+const LET=sv("Ek love letter",'','','<rect class="x" x="55" y="45" width="90" height="62" rx="6"/><path class="x" d="M55 50L100 82L145 50"/>'+HEART(100,130));
+MOMENTS.push(
+{l:0,t:"Lamba cuddle session",p:["Blanket mein ek-doosre se lipat jao.","Kuch mat bolo, bas dil ki dhadkan suno.","10 minute aise hi raho."],s:GEN},
+{l:0,t:"Seene par sir rakh kar aaram",p:["Ek partner lete, doosra uske seene par sir rakhe.","Dheeri-dheeri saans lo aur baalon se khelo.","Aise hi 5 minute raho."],s:GEN},
+{l:0,t:"Spooning cuddle",p:["Ek peeche se hug kare, doosra aage.","Saath mein dheere-dheere saans lo.","5 minute aise hi raho."],s:GEN},
+{l:0,t:"Love letter likho",p:["5 minute mein chhoti si love letter likho.","Ek-doosre ko padh kar sunao."],s:LET},
+{l:0,t:"Private romantic message",p:["Alag kamre mein jao aur ek pyaara private message bhejo.","Doosra reply mein ek aur pyaari line bheje."],s:LET},
+{l:0,t:"Private bucket list",p:["5 cheezein likho jo humein saath karni hain.","Ek-doosre ki list milao."],s:LET},
+{l:0,t:"Agli date plan karo",p:["Ek romantic date ka plan banao.","Jagah, time aur outfit tay karo."],s:GEN},
+{l:0,t:"Pillow talk",p:["Lights dim karo aur lete jao.","Aaj ka sabse achha pal batao.","Ek aisa sawaal poochho jo kabhi nahi poocha."],s:GEN},
+{l:0,t:"Appreciation round",p:["Baari-baari se 3 cheezein batao jo tum appreciate karte ho."],s:GEN},
+{l:0,t:"Paani piyo, fresh ho jao",p:["Ek glass paani saath piyo.","Thoda fresh ho jao aur ek lamba hug lo."],s:GEN},
+{l:1,t:"Pair aur pindli ki massage",p:["3 minute halki massage do.","Phir role badlo."],s:GEN},
+{l:1,t:"Couples massage",p:["Dono 5-5 minute ek-doosre ko massage do (kandhe, back, haath).","Poochho: halka ya thoda tez?"],s:GEN},
+{l:1,t:"Candlelight evening",p:["Mombatti jalao aur halka music lagao.","Saath baith kar dheere baat karo."],s:GEN},
+{l:1,t:"Spa night",p:["Face mask, chai aur music — apni comfort ke hisaab se.","Ek-doosre ko pamper karo."],s:GEN},
+{l:1,t:"Romantic roleplay",p:["Ek romantic scene chuno (pehli date ya filmi mulaqat).","5 minute us kirdaar mein baat karo."],s:GEN},
+{l:1,t:"Slow morning cuddle",p:["Subah alarm band karo.","10 minute chupchaap lipate raho."],s:GEN},
+{l:1,t:"Ek-doosre ko pamper karo",p:["Baari-baari se 5 minute sirf ek-doosre par dhyan do.","Jo woh chahe wahi karo: massage, baal ya baatein."],s:GEN},
+{l:1,t:"Consent check-in",p:["Poochho: aaj kya comfortable hai?","Ek cheez batao jo aaj nahi karni.","Ek cheez batao jo aaj karni hai."],s:GEN}
+);
+
+/* Extra Couple Moments: romantic, non-explicit pose cards with illustrative photos. */
+MOMENTS.push(
+ {l:0,t:"Face-to-face cuddle",p:["Ek-doosre ke saamne aaram se baitho ya leto.","Haath pakdo aur 1 minute eye contact rakho.","Poochho: hug comfortable hai?"],s:GEN,img:"https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80"},
+ {l:0,t:"Side-by-side cuddle",p:["Dono side-by-side aaram se leto.","Ek doosre ka haath pakdo.","5 minute pillow talk karo."],s:GEN,img:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80"},
+ {l:0,t:"Standing embrace",p:["Saamne khade ho aur poochho ki hug okay hai.","Ek warm hug do.","Ek-doosre ko ek sincere compliment do."],s:GEN,img:"https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1000&q=80"},
+ {l:1,t:"Slow dance close-up",p:["Favourite romantic song lagao.","Close dance karo, dono ki comfort ke hisaab se.","Song ke baad ek long hug lo."],s:GEN,img:"https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=1000&q=80"},
+ {l:1,t:"Lap-side cuddle",p:["Pehle poochho ki lap-sitting comfortable hai.","Aaram se baitho aur hug karo.","Agar kisi ko discomfort ho to position change karo."],s:GEN,img:"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1000&q=80"},
+ {l:2,t:"Intimacy check-in moment",p:["Pehle dono apni yes / maybe / no boundaries share karo.","Kisi bhi activity ke liye clear yes zaroori hai.","Aaj ke liye ek romantic activity mutually choose karo."],s:GEN,img:"https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1000&q=80"}
+);
+const ACC=["ring ya watch","chain ya earrings","shoes","socks","jacket, shawl ya dupatta","cap ya chashma","hair band ya clip"];
+const TM=[
+{l:0,a:"Ek-doosre ki aankhon mein 30 second dekho."},{l:0,a:"Ek-doosre ki 3 pyaari baatein bolo."},{l:0,a:"20 second ka close hug lo."},{l:0,a:"Maathe par kiss karo."},{l:0,a:"Gaal par kiss karo."},{l:0,a:"Baalon se pyaar se khelo."},
+{l:1,a:"Kaan mein romantic baatein phusphusao."},{l:1,a:"Chehra haathon mein lo aur lamba kiss karo."},{l:1,a:"Kamar thaam kar kiss karo."},{l:1,a:"Kaan aur jawline par halke kisses do."},
+{l:2,a:"Kandhe aur collarbone par kisses do (kapdon ke upar)."},{l:2,a:"Gardan par pyaar se kisses do, jab tak partner comfortable ho."},{l:2,a:"2 minute slow kissing karo."},{l:2,a:"Halka lip biting — sirf agar partner ko pasand ho."}];
+
+/* Optional adult-only clothing and intimacy conversation steps for Tera Mera Pyaar. */
+TM.push(
+ {l:2,a:"Outer shirt/jacket remove karne se pehle ek-doosre se clear yes poochho. No ya skip ko respect karo."},
+ {l:2,a:"T-shirt removal step: sirf tab continue karo jab dono comfortable hon; warna next card."},
+ {l:2,a:"Jeans/trousers removal step ko optional rakho. Pehle permission lo aur pressure bilkul nahi."},
+ {l:2,a:"Bra removal ke baare mein pehle poochho. Clear yes ke bina aage mat badho."},
+ {l:2,a:"Panty/underwear removal ke baare mein pehle poochho. Dono ki marzi ho tabhi continue."},
+ {l:2,a:"Agar dono adult aur comfortable hon, nude cuddling ek optional choice ho sakti hai. Kisi ko bhi mana karne ka poora haq hai."},
+ {l:2,a:"Breast touching ya massage ke baare mein preference poochho; sirf clear yes par."},
+ {l:2,a:"Vagina/vulva ko kiss ya lick karne (oral sex on vulva) ke baare mein pehle openly discuss karo. Ye optional hai; clear consent aur STI safety zaroori hai."},
+ {l:2,a:"Penis ko kiss ya lick karne (oral sex on penis / blowjob) ke baare mein pehle openly discuss karo. Ye optional hai; clear consent aur STI safety zaroori hai."},
+ {l:2,a:"Mutual oral intimacy ke liye dono ki clear consent, hygiene aur STI protection options discuss karo."},
+ {l:2,a:"Foreplay ke liye ek mutually comfortable activity choose karo; dono mein se koi bhi pause ya stop keh sakta hai."},
+ {l:2,a:"Aftercare choose karo: cuddle, water, freshen up, shower ya pillow talk."}
+);
+const CLOSE=["Ek lamba hug lo.","Maathe par kiss karo.","Saath mein ek glass paani piyo.","Pillow talk: aaj sabse achha kya laga?"];
+const SEG=[["Truth","#c2415b"],["Dare","#e8844a"],["Kabhi Nahi","#8a4a8f"],["Secret Card","#3f6f8a"],["Dice Roll","#b8863a"],["Turn Badlo","#5a8a6a"]];
+const MODES=[
+ {id:"classic",t:"Classic Truth or Dare",d:"Sach batao ya dare pura karo.",c:"#ee5a5f"},
+ {id:"never",t:"Kabhi Nahi (Never Have I Ever)",d:"Jaano woh baatein jo abhi tak nahi pata.",c:"#c58bd0"},
+ {id:"roulette",t:"Spicy Roulette",d:"Wheel ghumao, kismat jo de wahi karo.",c:"#f2b46d"},
+ {id:"quiz",t:"Fun Quiz",d:"Kitna jaante ho apne partner ko?",c:"#7bc4e0"},
+ {id:"dice",t:"Naughty Dice",d:"Dice phenko, random pyaari move paao.",c:"#e8844a"},
+ {id:"secret",t:"Secret Cards",d:"Gehre sawaal, kareeb ki baatein.",c:"#8fd0a0"},
+ {id:"moments",t:"Couple Moments",d:"Dice roll karo, drawing wala pyaara pal paao.",c:"#f08aa0"},
+ {id:"teramera",t:"Tera Mera Pyaar",d:"Romantic steps aur optional clothing challenge — sirf mutual consent ke saath.",c:"#ff6b8b"}];
+
+/* ---------- State ---------- */
+let S={lvl:1,names:["",""],turn:0,mode:null,score:[0,0]};
+let C={truth:[],dare:[],never:[],secret:[]};
+try{const s=JSON.parse(localStorage.getItem("ember-s")||"{}");if(s.names)S.names=s.names;if(s.lvl>=0&&s.lvl<3)S.lvl=s.lvl;
+ const c=JSON.parse(localStorage.getItem("ember-c")||"{}");for(const k in C)if(Array.isArray(c[k]))C[k]=c[k].map(String)}catch(e){}
+const save=()=>{try{localStorage.setItem("ember-s",JSON.stringify({names:S.names,lvl:S.lvl}));localStorage.setItem("ember-c",JSON.stringify(C))}catch(e){}};
+const nm=i=>S.names[i].trim()||["Player 1","Player 2"][i];
+const decks={};
+function draw(t){const a=D[t][S.lvl].concat(C[t]),k=t+S.lvl+a.length;if(!decks[k]||!decks[k].length)decks[k]=shuffle(a.slice());return decks[k].pop()}
+const nx=()=>{S.turn=1-S.turn;RUN[S.mode]()};
+
+/* ---------- Views ---------- */
+function home(){
+ S.mode=null;$("#back").hidden=true;
+ $("#app").innerHTML=`
+ <h1>Pyaar bhari date night ♥</h1>
+ <p class="lead">Do logon ke liye 8 free games. Na sign-up, na ads, na tracking. Mood chuno aur khelo.</p>
+  <img class="hero-photo" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=85" alt="Romantic couple holding hands outdoors">
+  <div class="photo-strip" aria-label="Romantic couple moments">
+    <div class="photo-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=700&q=80" alt="Couple sharing a warm embrace"><span>Close hugs</span></div>
+    <div class="photo-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=700&q=80" alt="Couple spending time together"><span>Quality time</span></div>
+    <div class="photo-tile"><img loading="lazy" src="https://images.unsplash.com/photo-1511988617509-a57c8a288659?auto=format&fit=crop&w=700&q=80" alt="Romantic celebration"><span>Date night</span></div>
+  </div>
+ <div class="setup">
+  <label>Tumhara naam<input type="text" id="n0" value="${esc(S.names[0])}" autocomplete="off"></label>
+  <label>Partner ka naam<input type="text" id="n1" value="${esc(S.names[1])}" autocomplete="off"></label>
+  <div class="levels" role="radiogroup" aria-label="Heat level">${["Sweet","Flirty","Spicy"].map((l,i)=>`<label><input type="radio" name="lv" value="${i}" ${S.lvl===i?"checked":""}><span>${l}</span></label>`).join("")}</div>
+ </div>
+ <div class="modes">${MODES.map(m=>`<a class="mode" href="#${m.id}" data-nav="${m.id}" style="--c:${m.c}"><b>${m.t}</b><span>${m.d}</span></a>`).join("")}</div>
+ <details><summary>Apne khud ke challenges jodo <span id="cc"></span></summary>
+  <div class="add">
+   <div class="row"><select id="ct"><option value="truth">Truth</option><option value="dare">Dare</option><option value="never">Maine kabhi nahi…</option><option value="secret">Secret card</option></select></div>
+   <input id="ctext" type="text" maxlength="200" placeholder="Koi sawaal ya dare likho" autocomplete="off">
+   <div class="row"><button class="btn" id="cadd" type="button">Jodo</button><button class="btn alt" id="cclear" type="button">Mere cards hatao</button></div>
+   <small style="color:var(--mute)">Sirf is browser mein save hote hain. Tumhare cards har level mein mix honge.</small>
+  </div>
+ </details>
+ <p class="note">118 naye Hinglish cards Truth, Dare, Never Have I Ever aur Secret Cards mein add kiye gaye hain. Spicy cards bhi optional hain: har step par clear consent lo, skip ya stop kabhi bhi allowed hai. Oral intimacy, clothing removal, protection aur boundaries par pehle baat karo.</p>`;
+ const cnt=()=>$("#cc").textContent=`(${Object.values(C).reduce((a,b)=>a+b.length,0)} saved)`;cnt();
+ [0,1].forEach(i=>$("#n"+i).oninput=e=>{S.names[i]=e.target.value;save()});
+ document.querySelectorAll('input[name=lv]').forEach(r=>r.onchange=()=>{S.lvl=+r.value;save()});
+ $("#cadd").onclick=()=>{const v=$("#ctext").value.trim();if(!v)return;C[$("#ct").value].push(v);$("#ctext").value="";save();cnt()};
+ $("#cclear").onclick=()=>{if(confirm("Apne saare custom challenges hata doge?")){for(const k in C)C[k]=[];save();cnt()}};
+}
+function game(id){
+ S.mode=id;S.turn=0;S.score=[0,0];$("#back").hidden=false;
+ const m=MODES.find(x=>x.id===id);
+ $("#app").innerHTML=`<h2 class="serif" style="margin:0 0 14px;text-align:center">${m.t}</h2><div id="stage"></div>`;
+ RUN[id]();
+}
+function view(o){
+ $("#stage").innerHTML=`<p class="turn">${o.turn===false?"":esc(nm(S.turn))+" ki baari"}</p>
+ <div class="card${o.anim?" reveal":""}">${o.tag?`<span class="tag">${esc(o.tag)}</span>`:""}<p class="p">${esc(o.text)}</p></div><div class="actions" id="acts"></div>`;
+ o.buttons.forEach(([l,f,alt])=>{const b=document.createElement("button");b.type="button";b.className="btn"+(alt?" alt":"");b.textContent=l;b.onclick=f;$("#acts").append(b)});
+}
+const diceText=()=>{if(typeof EXTRA!=="undefined"&&Math.random()<.65){const task=rnd(EXTRA.dare);return["Couple challenge","Random card","Optional",`${nm(S.turn)}: ${task}`]}const v=rnd(VERBS.slice(0,VCUT[S.lvl])),p=rnd(PARTS.slice(0,PCUT[S.lvl])),t=rnd(TIMES);return[v[0],p[0],t,`${nm(S.turn)}, ${nm(1-S.turn)} ${p[1]} ${v[1]}, ${t}.`] };
+
+const RUN={
+ classic(){view({tag:"Classic",text:"Truth ya Dare?",buttons:[["Truth",()=>show("truth")],["Dare",()=>show("dare")]]});
+  const show=t=>view({tag:t==="truth"?"Truth":"Dare",text:draw(t),anim:1,buttons:[["Ho gaya — agla player",nx],["Skip",()=>show(t),1]]})},
+ never(){const go=()=>view({turn:false,tag:"Kabhi Nahi",text:"Maine kabhi nahi… "+draw("never"),anim:1,buttons:[["Agla card",go]]});
+  view({turn:false,tag:"Kabhi Nahi",text:"Jo bhi tumne kiya ho, uski kahani sunao. Ready?",buttons:[["Shuru karo",go]]})},
+ secret(){const go=()=>view({tag:"Secret Card",text:draw("secret"),anim:1,buttons:[["Jawab diya — agla player",nx],["Dusra card",go,1]]});
+  view({tag:"Secret Card",text:"Card kholne ke liye dabao.",buttons:[["Card kholo",go]]})},
+ quiz(){const a=S.turn,b=1-a,q=QUIZ[Math.random()*QUIZ.length|0];
+  view({tag:`${nm(0)} ${S.score[0]} · ${nm(1)} ${S.score[1]}`,text:`${nm(a)}, andaza lagao: ${q.replace('{b}',nm(b))} ${nm(b)}, ab sach batao.`,anim:1,
+   buttons:[["Sahi!",()=>{S.score[a]++;nx()}],["Galat",nx,1]]})},
+ dice(){view({tag:"Naughty Dice",text:"Roll karke dekho.",buttons:[["Roll karo",roll]]});
+  function roll(){const st=$("#stage");st.querySelector(".card").innerHTML=`<div class="dice">${[0,1,2].map(i=>`<div class="die" id="d${i}">?</div>`).join("")}</div><p class="p" id="dres" style="font-size:1.2rem"></p>`;
+   $("#acts").innerHTML="";let n=0;const iv=setInterval(()=>{if(!$("#d0")){clearInterval(iv);return}const r=diceText();[0,1,2].forEach(i=>$("#d"+i).textContent=r[i]);
+    if(++n>11){clearInterval(iv);$("#dres").textContent=r[3];
+     const b=(l,f,alt)=>{const x=document.createElement("button");x.className="btn"+(alt?" alt":"");x.textContent=l;x.onclick=f;$("#acts").append(x)};b("Ho gaya — agla player",nx);b("Dobara roll karo",roll,1)}},70)}},
+ moments(){const pick=()=>{const k="mo"+S.lvl;if(!decks[k]||!decks[k].length)decks[k]=shuffle(MOMENTS.filter(m=>m.l<=S.lvl));return decks[k].pop()};
+  const btn=(l,f,alt)=>{const b=document.createElement("button");b.type="button";b.className="btn"+(alt?" alt":"");b.textContent=l;b.onclick=f;$("#acts").append(b)};
+  const roll=()=>{$("#stage").innerHTML=`<p class="turn">${esc(nm(S.turn))} ki baari</p><div class="card art"><div class="dice"><div class="die" id="md" style="max-width:300px;min-height:110px;font-size:1.3rem">?</div></div><p class="p" style="font-size:1.1rem">Dice ghoom raha hai…</p></div><div class="actions" id="acts"></div>`;
+   const fin=pick();let n=0;const iv=setInterval(()=>{if(!$("#md")){clearInterval(iv);return}$("#md").textContent=rnd(MOMENTS).t;
+    if(++n>12){clearInterval(iv);$("#stage").innerHTML=`<p class="turn">${esc(nm(S.turn))} ki baari</p><div class="card art reveal">${fin.img?`<img class="moment-photo" src="${esc(fin.img)}" alt="${esc(fin.t)} illustration" loading="lazy">`:fin.s}<span class="tag">${esc(fin.t)}</span><ol class="steps">${fin.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div><div class="actions" id="acts"></div>`;
+     btn("Ho gaya — agla player",nx);btn("Dobara roll karo",roll,1)}},90)};
+  $("#stage").innerHTML=`<p class="turn">${esc(nm(S.turn))} ki baari</p><div class="card art"><div class="dice"><div class="die" style="max-width:300px;min-height:110px;font-size:1.6rem">♥</div></div><p class="p" style="font-size:1.1rem">Dice roll karo aur dekho kaunsa pyaara pal milta hai.</p></div><div class="actions" id="acts"></div>`;
+  btn("Roll karo",roll)},
+  teramera(){const L=TM.filter(x=>x.l<=S.lvl),ALL=[];let k=0;S.tm=0;
+  L.forEach((x,i)=>{if(i&&i%4===0)ALL.push({a:"Check-in: dono ek-doosre se poochho — comfortable ho? Agar nahi, to speed kam karo ya Ruko dabao.",c:1});ALL.push({a:x.a,acc:ACC[k++]})});
+  CLOSE.forEach(c=>ALL.push({a:c,e:1}));
+  const stop=()=>view({turn:false,tag:"Ruk gaye ♥",text:"Koi baat nahi. Rukna bilkul theek hai. Ek lamba hug lo aur baat karo.",buttons:[["Shuru se khelo",RUN.teramera],["Saare games",()=>nav("")]]});
+  const end=()=>view({turn:false,tag:"Tera Mera Pyaar",text:"Game khatam. Paani piyo, thodi baat karo aur ek lamba hug lo. ♥",buttons:[["Dobara khelo",RUN.teramera]]});
+  const step=()=>{if(S.tm>=ALL.length)return end();const it=ALL[S.tm];
+   view({turn:!(it.c||it.e)&&undefined,tag:`Step ${S.tm+1}/${ALL.length}`,text:(it.acc?`Pehle apni ${it.acc} utaaro, phir: `:"")+it.a,anim:1,
+    buttons:[["Ho gaya — agla",()=>{if(!it.c)S.turn=1-S.turn;S.tm++;step()}],["Ruko",stop,1]]});
+   if(it.c||it.e)$(".turn").textContent=""};
+  view({turn:false,tag:"Tera Mera Pyaar",text:"Rules: sirf wahi karo jisme dono comfortable ho. Baari-baari ek-ek step karo, aur 'Ruko' kabhi bhi dabao — game wahin ruk jayega. Har step optional hai. Clothing-removal steps sirf tab jab dono clearly comfortable aur razi hon; kisi bhi waqt Ruko dabaya ja sakta hai.",buttons:[["Shuru karo",step]]})},
+ roulette(){let rot=0;const R=140,pts=(a)=>[150+R*Math.cos(a*Math.PI/180),150+R*Math.sin(a*Math.PI/180)];
+  const paths=SEG.map(([l,c],i)=>{const a0=i*60-90,a1=a0+60,[x0,y0]=pts(a0),[x1,y1]=pts(a1);
+   return `<path d="M150 150L${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}Z" fill="${c}" stroke="#1e0e16" stroke-width="2"/><g transform="rotate(${a0+30} 150 150)"><text x="215" y="154" text-anchor="middle">${l}</text></g>`}).join("");
+  $("#stage").innerHTML=`<p class="turn">${esc(nm(S.turn))} ka spin</p><div class="wheel"><svg id="w" viewBox="0 0 300 300" role="img" aria-label="Roulette wheel">${paths}</svg></div><div class="card" id="res" style="min-height:150px;margin-top:18px"><p class="p" style="font-size:1.2rem">Wheel ghumao.</p></div><div class="actions" id="acts"></div>`;
+  const spin=()=>{const btn=$("#acts");btn.innerHTML="";const idx=Math.random()*6|0,j=Math.random()*40-20;
+   rot=rot-rot%360+1800+360-(idx*60+30+j);$("#w").style.transform=`rotate(${rot}deg)`;
+   setTimeout(()=>{if(!$("#res"))return;const k=SEG[idx][0];let t;
+    if(k==="Truth")t=draw("truth");else if(k==="Dare")t=draw("dare");else if(k==="Secret Card")t=draw("secret");
+    else if(k==="Kabhi Nahi")t="Maine kabhi nahi… "+draw("never");
+    else if(k==="Dice Roll"){const r=diceText();t=r[3]}
+    else t=`Turn badal gaya! ${nm(1-S.turn)} ki baari.`;
+    $("#res").className="card reveal";$("#res").innerHTML=`<span class="tag">${esc(k)}</span><p class="p" style="font-size:1.35rem">${esc(t)}</p>`;
+    const b=(l,f,alt)=>{const x=document.createElement("button");x.className="btn"+(alt?" alt":"");x.textContent=l;x.onclick=f;btn.append(x)};
+    b("Agla player",nx);b("Dobara spin",spin,1)},4200)};
+  const b=document.createElement("button");b.className="btn";b.textContent="Spin";b.onclick=spin;$("#acts").append(b)}
+};
+
+function nav(m){try{history.replaceState(null,"",m?"#"+m:location.pathname+location.search)}catch(e){}route(m||"")}
+function route(m){m=typeof m==="string"?m:location.hash.slice(1);RUN[m]?game(m):home();window.scrollTo(0,0)}
+window.addEventListener("hashchange",()=>route());
+document.addEventListener("click",e=>{const a=e.target.closest("a[data-nav]");if(a){e.preventDefault();nav(a.dataset.nav)}});
+for(let i=0;i<9;i++){const h=document.createElement("span");h.textContent="♥";h.style.cssText=`left:${i*11+3}%;animation-duration:${14+i*2}s;animation-delay:${-i*3}s;font-size:${14+i%3*8}px`;$("#hearts").append(h)}
+route();
+</script>
+</body>
+</html>
